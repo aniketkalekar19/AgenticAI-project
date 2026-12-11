@@ -1,0 +1,19 @@
+import { FaCheckCircle, FaClock, FaSpinner } from "react-icons/fa";
+
+export default function AgentStatus({ agents }) {
+  return (
+    <div className="bg-white p-5 rounded-xl border border-slate-200 space-y-3">
+      <h2 className="font-semibold text-slate-900">Agent Progress</h2>
+      {agents.map((a) => (
+        <div key={a.id} className="flex items-center justify-between p-3 rounded-lg bg-slate-50 border border-slate-200">
+          <span className="text-sm font-medium text-slate-800">{a.name}</span>
+          <span className="flex items-center gap-1.5 text-xs font-medium">
+            {a.status === "running" && <><FaSpinner className="animate-spin text-indigo-600" /> Running</>}
+            {a.status === "done" && <><FaCheckCircle className="text-emerald-600" /> Done</>}
+            {a.status === "pending" && <><FaClock className="text-slate-400" /> Waiting</>}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
